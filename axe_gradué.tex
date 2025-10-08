@@ -1,0 +1,27 @@
+\documentclass[10pt]{article}
+\usepackage{tikz}
+\usepackage[margin=1cm]{geometry}
+
+\begin{document}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm, y=1cm]
+
+  % Axe horizontal
+  \draw[->, thick] (0,0) -- (6,0);
+
+  % Graduations principales (entiers)
+  \foreach \x in {0,1,...,5} {
+    \draw[thick] (\x,0.1) -- (\x,-0.1);
+    \node[below=6pt] at (\x,0) {\x};
+  }
+
+  % Graduations secondaires (quarts)
+  \foreach \x in {0.25,0.5,...,4.75} {
+    \draw[thin] (\x,0.05) -- (\x,-0.05);
+  }
+
+\end{tikzpicture}
+\end{center}
+
+\end{document}
