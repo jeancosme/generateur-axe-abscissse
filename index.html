@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur d'Axe Gradué</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- LaTeX.js pour la compilation LaTeX -->
+    <script src="https://cdn.jsdelivr.net/npm/latex.js@0.12.4/dist/latex.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔢 Générateur d'Axe Gradué</h1>
+            <p>Créez facilement des axes gradués personnalisés pour vos cours de mathématiques</p>
+        </header>
+
+        <div class="main-content">
+            <div class="controls-panel">
+                <h2>Configuration de l'axe</h2>
+                
+                <div class="form-group">
+                    <label for="maxValue">Valeur maximale :</label>
+                    <input type="number" id="maxValue" min="1" max="50" value="5" step="1">
+                </div>
+
+                <div class="form-group">
+                    <label for="minValue">Valeur minimale :</label>
+                    <input type="number" id="minValue" min="-50" max="49" value="0" step="1">
+                </div>
+
+                <div class="form-group">
+                    <label for="mainStep">Pas principal :</label>
+                    <input type="number" id="mainStep" min="0.1" max="10" value="1" step="0.1">
+                </div>
+
+                <div class="form-group">
+                    <label for="subStep">Pas secondaire :</label>
+                    <input type="number" id="subStep" min="0.1" max="5" value="0.25" step="0.05">
+                </div>
+
+                <div class="form-group">
+                    <label for="axisLength">Longueur maximale (px) :</label>
+                    <input type="number" id="axisLength" min="200" max="1200" value="800" step="50">
+                </div>
+
+                <div class="form-group">
+                    <label for="latexMatch">
+                        <input type="checkbox" id="latexMatch" checked>
+                        Correspondance exacte LaTeX (1 unité = 1 cm)
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label for="showLabels">
+                        <input type="checkbox" id="showLabels" checked>
+                        Afficher les étiquettes
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label for="showArrow">
+                        <input type="checkbox" id="showArrow" checked>
+                        Afficher la flèche
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label for="axisColor">Couleur de l'axe :</label>
+                    <input type="color" id="axisColor" value="#000000">
+                </div>
+
+                <div class="buttons">
+                    <button id="generateBtn" class="btn btn-primary">🔧 Générer l'axe</button>
+                </div>
+                
+                <div class="buttons" style="margin-top: 15px;">
+                    <button id="downloadBtn" class="btn btn-secondary" disabled>📥 PNG</button>
+                    <button id="downloadLatexBtn" class="btn btn-latex" disabled>📄 LaTeX</button>
+                </div>
+                
+                <div class="buttons" style="margin-top: 10px;">
+                    <button id="compilePdfBtn" class="btn btn-pdf" disabled>🚀 Compiler PDF</button>
+                </div>
+                
+                <div class="compilation-help" style="margin-top: 15px; padding: 15px; background: #e8f4fd; border-radius: 8px; border-left: 4px solid #17a2b8;">
+                    <h4 style="margin: 0 0 10px 0; color: #0c5460;">💡 Astuce</h4>
+                    <p style="margin: 0; font-size: 14px; color: #0c5460;">
+                        Si la compilation PDF échoue, utilisez l'onglet <strong>"Aperçu Canvas"</strong> 
+                        ou copiez le code LaTeX pour Overleaf !
+                    </p>
+                </div>
+            </div>
+
+            <div class="canvas-panel">
+                <div class="preview-tabs">
+                    <button class="tab-btn active" data-tab="canvas">Aperçu Canvas</button>
+                    <button class="tab-btn" data-tab="latex">Code LaTeX</button>
+                    <button class="tab-btn" data-tab="compiled">LaTeX Compilé</button>
+                </div>
+                
+                <div id="canvas-tab" class="tab-content active">
+                    <div class="canvas-container">
+                        <canvas id="axisCanvas" width="800" height="200"></canvas>
+                    </div>
+                </div>
+                
+                <div id="latex-tab" class="tab-content">
+                    <div class="latex-code-container">
+                        <pre><code id="latexCode">% Le code LaTeX sera généré ici</code></pre>
+                        <button id="copyLatexBtn" class="btn btn-copy">📋 Copier le code</button>
+                    </div>
+                </div>
+                
+                <div id="compiled-tab" class="tab-content">
+                    <div class="compiled-latex-container">
+                        <div id="compiledLatex">
+                            <p>Compilez le LaTeX pour voir le résultat ici</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="info-panel">
+                    <h3>Informations</h3>
+                    <div id="axisInfo">
+                        <p>Configurez les paramètres et cliquez sur "Générer l'axe" pour voir l'aperçu.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Basé sur le code LaTeX original. Compatible avec tous les navigateurs modernes.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
